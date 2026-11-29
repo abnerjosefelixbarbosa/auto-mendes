@@ -17,14 +17,10 @@ export class BrandCreation {
   private toastService = inject(ToastService);
 
   brandForm: FormGroup;
-  message: string = '';
-  showAlertSuccess: boolean = false;
-  showAlertDanger: boolean = false;
-  alertType: string = 'danger';
 
   constructor() {
     this.brandForm = new FormGroup({
-      name: new FormControl<string>('', [Validators.required, Validators.maxLength(100)]),
+      name: new FormControl<string>('', [Validators.required, Validators.maxLength(30)]),
     });
   }
 
