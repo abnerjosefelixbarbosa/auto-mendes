@@ -1,0 +1,36 @@
+<main>
+  <app-navbar></app-navbar>
+  <div class="container">
+    <form [formGroup]="modelForm" (submit)="registerModel()">
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" formControlName="name" />
+        @if (modelForm.get('name')?.invalid && modelForm.get('name')?.touched) {
+          @if (modelForm.get('name')?.errors?.['required']) {
+            <div class="text-danger">Nome é obrigatório.</div>
+          }
+          @if (modelForm.get('name')?.errors?.['maxlength']) {
+            <div class="text-danger">Nome não pode ter mais de 30 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name da marca</label>
+        <input type="text" class="form-control" formControlName="brandName" />
+        @if (modelForm.get('brandName')?.invalid && modelForm.get('brandName')?.touched) {
+          @if (modelForm.get('brandName')?.errors?.['required']) {
+            <div class="text-danger">Nome da marca é obrigatório.</div>
+          }
+          @if (modelForm.get('brandName')?.errors?.['maxlength']) {
+            <div class="text-danger">Nome da marca não pode ter mais de 30 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" type="submit" [disabled]="modelForm.invalid">
+          Registrar Modelo
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
