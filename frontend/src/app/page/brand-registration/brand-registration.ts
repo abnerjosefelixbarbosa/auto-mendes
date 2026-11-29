@@ -6,13 +6,13 @@ import { ToastService } from '../../service/toast-service';
 import { Navbar } from '../../components/navbar/navbar';
 
 @Component({
-  selector: 'app-brand-creation',
+  selector: 'app-brand-registration',
   standalone: true,
   imports: [ReactiveFormsModule, Navbar],
-  styleUrl: './brand-creation.css',
-  templateUrl: './brand-creation.html',
+  styleUrl: './brand-registration.css',
+  templateUrl: './brand-registration.html',
 })
-export class BrandCreation {
+export class BrandRegistration {
   private brandService = inject(BrandService);
   private toastService = inject(ToastService);
 
@@ -25,7 +25,11 @@ export class BrandCreation {
   }
 
   registerBrand() {
-    const brand: Brand = { id: null, name: this.brandForm.get('name')?.value, models: null };
+    const brand: Brand = { 
+      id: null, 
+      name: this.brandForm.get('name')?.value, 
+      models: null 
+    };
 
     this.brandService
       .registerBrand(brand)
