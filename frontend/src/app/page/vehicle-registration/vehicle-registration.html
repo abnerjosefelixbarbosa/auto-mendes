@@ -1,0 +1,81 @@
+<main>
+  <app-navbar></app-navbar>
+  <div class="container">
+    <form [formGroup]="vehicleForm" (submit)="registerVehicle()">
+      <div class="mb-3">
+        <label for="name" class="form-label">Placa</label>
+        <input type="text" class="form-control" formControlName="plate" />
+        @if (vehicleForm.get('plate')?.invalid && vehicleForm.get('plate')?.touched) {
+          @if (vehicleForm.get('plate')?.errors?.['required']) {
+            <div class="text-danger">A placa deve ser obrigatória.</div>
+          }
+          @if (vehicleForm.get('plate')?.errors?.['maxlength']) {
+            <div class="text-danger">A placa não pode ter mais de 10 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="name" class="form-label">Cor</label>
+        <input type="text" class="form-control" formControlName="color" />
+        @if (vehicleForm.get('color')?.invalid && vehicleForm.get('color')?.touched) {
+          @if (vehicleForm.get('color')?.errors?.['required']) {
+            <div class="text-danger">A cor deve ser obrigatória.</div>
+          }
+          @if (vehicleForm.get('color')?.errors?.['maxlength']) {
+            <div class="text-danger">A cor não pode ter mais de 30 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="name" class="form-label">Preço</label>
+        <input type="number" class="form-control" formControlName="price" />
+        @if (vehicleForm.get('price')?.invalid && vehicleForm.get('price')?.touched) {
+          @if (vehicleForm.get('price')?.errors?.['required']) {
+            <div class="text-danger">O preço deve ser obrigatório.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="name" class="form-label">Nome do modelo</label>
+        <input type="text" class="form-control" formControlName="modelName" />
+        @if (vehicleForm.get('modelName')?.invalid && vehicleForm.get('modelName')?.touched) {
+          @if (vehicleForm.get('modelName')?.errors?.['required']) {
+            <div class="text-danger">O nome do modelo deve ser obrigatório.</div>
+          }
+          @if (vehicleForm.get('modelName')?.errors?.['maxlength']) {
+            <div class="text-danger">O nome do modelo não pode ter mais de 30 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="disabledSelect" class="form-label">Tipo de transmissão</label>
+        <select id="disabledSelect" class="form-select" formControlName="transmissionType">
+          <option value="MANUAL">Manual</option>
+          <option value="AUTOMATIC">Automatico</option>
+        </select>
+        @if (vehicleForm.get('transmissionType')?.invalid && vehicleForm.get('transmissionType')?.touched) {
+          @if (vehicleForm.get('transmissionType')?.errors?.['required']) {
+            <div class="text-danger">O tipo de transmissão deve ser obrigatório.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="disabledSelect" class="form-label">Status do veículo</label>
+        <select id="disabledSelect" class="form-select" formControlName="vehicleStatus">
+          <option value="FOR_SALE">À venda</option>
+          <option value="SOLD">Vendido</option>
+        </select>
+        @if (vehicleForm.get('vehicleStatus')?.invalid && vehicleForm.get('vehicleStatus')?.touched) {
+          @if (vehicleForm.get('vehicleStatus')?.errors?.['required']) {
+            <div class="text-danger">O status do veículo deve ser obrigatório.</div>
+          }
+        }
+      </div>
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" type="submit" [disabled]="vehicleForm.invalid">
+          Registrar Veículo
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
