@@ -27,8 +27,18 @@ export class ModelRegistration {
   }
 
   registerModel() {
-    const brand: Brand = { id: null, name: this.modelForm.get('brandName')?.value, models: null}
-    const model: Model = { id: null, name: this.modelForm.get('name')?.value, brand: brand, vehicles: null };
+    const brand: Brand = { 
+      id: null, 
+      name: this.modelForm.get('brandName')?.value, 
+      models: null
+    }
+
+    const model: Model = { 
+      id: null, 
+      name: this.modelForm.get('name')?.value, 
+      brand: brand, 
+      vehicles: null 
+    };
 
     this.modelService.registerModel(model).then(() => {
       this.toastService.success('Model registrado.');
