@@ -25,7 +25,7 @@ public record EmployeeRequestDTO(
 		@Schema(description = "Matrícula do funcionário.", requiredMode = Schema.RequiredMode.REQUIRED)
 		@NotNull(message = "Matrícula deve ser obrigatória.")
 		@Pattern(message = "Matrícula deve ter 10 caracteres numéricos.", regexp = "^\\d{10}$")
-		 String matriculation,
+		String matriculation,
 		@Schema(description = "Email do funcionário.", requiredMode = Schema.RequiredMode.REQUIRED)
 		@NotEmpty(message = "Email deve ser valido.")
 		@NotNull(message = "Email deve ser valido.")
