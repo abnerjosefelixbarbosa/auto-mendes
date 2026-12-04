@@ -1,12 +1,19 @@
-import { CustomerType } from "./customer-type";
+import { EmployeeStatus } from "./employee-status";
+import { EmployeeType } from "./employee-type";
 import { Sale } from "./sale";
 
 export interface Employee {
     id: string | null;
     name: string | null;
-    document: string | null;
+    matriculation: string | null;
     email: string | null;
     phone: string | null;
-    customerType: CustomerType | null;
+    birthDate: Date | null;
+    cpf: string | null;
+    salary: number | null;
+    commission: number | null;
+    employeeStatus: EmployeeStatus | null;
+    employeeType: EmployeeType | null;
     sales: Sale[] | null;
 }
+

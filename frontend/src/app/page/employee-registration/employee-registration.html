@@ -1,0 +1,131 @@
+<main>
+  <app-navbar></app-navbar>
+  <div class="container">
+    <form [formGroup]="employeeForm" (submit)="registerEmployee()">
+      <div class="mb-3">
+        <label for="name" class="form-label">Nome:</label>
+        <input type="text" class="form-control" formControlName="name" />
+        @if (employeeForm.get('name')?.invalid && employeeForm.get('name')?.touched) {
+          @if (employeeForm.get('name')?.errors?.['required']) {
+            <div class="text-danger">O nome deve ser obrigatório.</div>
+          }
+          @if (employeeForm.get('name')?.errors?.['maxlength']) {
+            <div class="text-danger">O nome deve ter mais de 100 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="matriculation" class="form-label">Matricula</label>
+        <input type="text" class="form-control" formControlName="matriculation" />
+        @if (
+          employeeForm.get('matriculation')?.invalid && employeeForm.get('matriculation')?.touched
+        ) {
+          @if (employeeForm.get('matriculation')?.errors?.['required']) {
+            <div class="text-danger">A matrícula deve ser obrigatória.</div>
+          }
+          @if (
+            employeeForm.get('matriculation')?.errors?.['minlength'] ||
+            employeeForm.get('matriculation')?.errors?.['maxlength']
+          ) {
+            <div class="text-danger">A matrícula deve ter 10 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email:</label>
+        <input type="email" class="form-control" formControlName="email" />
+        @if (employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched) {
+          @if (employeeForm.get('email')?.errors?.['required']) {
+            <div class="text-danger">O email deve ser obrigatório.</div>
+          }
+          @if (employeeForm.get('matriculation')?.errors?.['maxlength']) {
+            <div class="text-danger">O email deve ter até 30 caracteres.</div>
+          }
+          @if (employeeForm.get('matriculation')?.errors?.['email']) {
+            <div class="text-danger">O email deve ser valido.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="phone" class="form-label">Telefone:</label>
+        <input type="phone" class="form-control" formControlName="phone" />
+        @if (employeeForm.get('phone')?.invalid && employeeForm.get('phone')?.touched) {
+          @if (employeeForm.get('phone')?.errors?.['required']) {
+            <div class="text-danger">O telefone deve ser obrigatório.</div>
+          }
+          @if (employeeForm.get('phone')?.errors?.['maxlength']) {
+            <div class="text-danger">O telefone deve ter até 30 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="birthDate" class="form-label">Data de Nascimento:</label>
+        <input type="date" class="form-control" formControlName="birthDate" />
+        @if (employeeForm.get('birthDate')?.invalid && employeeForm.get('birthDate')?.touched) {
+          @if (employeeForm.get('birthDate')?.errors?.['required']) {
+            <div class="text-danger">A data de nascimento deve ser obrigatória.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="cpf" class="form-label">CPF:</label>
+        <input type="text" class="form-control" formControlName="cpf" />
+        @if (employeeForm.get('cpf')?.invalid && employeeForm.get('cpf')?.touched) {
+          @if (employeeForm.get('cpf')?.errors?.['required']) {
+            <div class="text-danger">O CPF deve ser obrigatório.</div>
+          }
+          @if (employeeForm.get('cpf')?.errors?.['maxlength']) {
+            <div class="text-danger">O CPF deve ter até 11 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="salary" class="form-label">Salário:</label>
+        <input type="number" class="form-control" formControlName="salary" />
+        @if (employeeForm.get('salary')?.invalid && employeeForm.get('salary')?.touched) {
+          @if (employeeForm.get('salary')?.errors?.['required']) {
+            <div class="text-danger">O salário deve ser obrigatório.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="commission" class="form-label">Comissão:</label>
+        <input type="number" class="form-control" formControlName="commission" />
+      </div>
+      <div class="mb-3">
+        <label for="disabledSelect" class="form-label">Status do funcionário</label>
+        <select id="disabledSelect" class="form-select" formControlName="employeeStatus">
+          <option value="ACTIVE">Ativo</option>
+          <option value="INACTIVE">Inativo</option>
+        </select>
+        @if (
+          employeeForm.get('employeeStatus')?.invalid && employeeForm.get('employeeStatus')?.touched
+        ) {
+          @if (employeeForm.get('employeeStatus')?.errors?.['required']) {
+            <div class="text-danger">O status do funcionário deve ser obrigatório.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="disabledSelect" class="form-label">Tipo do funcionário</label>
+        <select id="disabledSelect" class="form-select" formControlName="employeeType">
+          <option value="MANAGER">Gerente</option>
+          <option value="ASSISTANT_MANAGER">Subgerente</option>
+          <option value="SELLER">Vendedor</option>
+        </select>
+        @if (
+          employeeForm.get('employeeType')?.invalid && employeeForm.get('employeeType')?.touched
+        ) {
+          @if (employeeForm.get('employeeType')?.errors?.['required']) {
+            <div class="text-danger">O tipo do funcionário deve ser obrigatório.</div>
+          }
+        }
+      </div>
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" type="submit" [disabled]="employeeForm.invalid">
+          Registrar Veículo
+        </button>
+      </div>
+    </form>
+  </div>
+</main>

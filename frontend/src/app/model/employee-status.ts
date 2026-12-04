@@ -1,1 +1,3 @@
-export enum EmployeeStatus {}
+export enum EmployeeStatus {
+    ACTIVE, INACTIVE
+}
