@@ -27,7 +27,7 @@ export class BrandRegistration {
   registerBrand() {
     const brand: Brand = { 
       id: null, 
-      name: this.brandForm.get('name')?.value, 
+      name: this.brandForm.value.name, 
       models: null 
     };
 
@@ -37,7 +37,8 @@ export class BrandRegistration {
         this.toastService.success('Marca registrada.');
       })
       .catch((error) => {
-        this.toastService.error(error.error.message);
+        let message = error.error.message;
+        this.toastService.error(message);
       });
   }
 }
