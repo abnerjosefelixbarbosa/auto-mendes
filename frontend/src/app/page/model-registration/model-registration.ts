@@ -29,13 +29,13 @@ export class ModelRegistration {
   registerModel() {
     const brand: Brand = { 
       id: null, 
-      name: this.modelForm.get('brandName')?.value, 
+      name: this.modelForm.value.brandName, 
       models: null
     }
 
     const model: Model = { 
       id: null, 
-      name: this.modelForm.get('name')?.value, 
+      name: this.modelForm.value.name, 
       brand: brand, 
       vehicles: null 
     };
@@ -43,7 +43,8 @@ export class ModelRegistration {
     this.modelService.registerModel(model).then(() => {
       this.toastService.success('Model registrado.');
     }).catch((error) => {
-      this.toastService.error(error.error.message);
+      let message = error.error.message;
+      this.toastService.error(message);
     });
   }
 }
