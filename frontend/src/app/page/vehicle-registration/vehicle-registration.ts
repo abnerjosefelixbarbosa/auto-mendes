@@ -33,18 +33,18 @@ export class VehicleRegistration {
   registerVehicle() {
     const model: Model = { 
       id: null, 
-      name: this.vehicleForm.get('modelName')?.value,
+      name: this.vehicleForm.value.modelName,
       brand: null, 
       vehicles: null 
     }
 
     const vehicle: Vehicle = { 
       id: null,
-      plate: this.vehicleForm.get('plate')?.value,
-      transmissionType: this.vehicleForm.get('transmissionType')?.value,
-      vehicleStatus: this.vehicleForm.get('vehicleStatus')?.value,
-      color: this.vehicleForm.get('color')?.value,
-      price: this.vehicleForm.get('price')?.value,
+      plate: this.vehicleForm.value.plate,
+      transmissionType: this.vehicleForm.value.transmissionType,
+      vehicleStatus: this.vehicleForm.value.vehicleStatus,
+      color: this.vehicleForm.value.color,
+      price: this.vehicleForm.value.price,
       model: model,
       items: null
     }
@@ -54,7 +54,8 @@ export class VehicleRegistration {
       this.toastService.success('Veículo registrado.') 
     })
     .catch((error) => { 
-      this.toastService.error(error.error.message); 
+      let message = error.error.message;
+      this.toastService.error(message); 
     });
   }
 }
