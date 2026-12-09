@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
@@ -19,7 +19,15 @@ export class BrandService {
 
   constructor(private http: HttpClient) {}
 
-  registerBrand(request: BrandRequest): Promise<BrandResponse> {
-    return firstValueFrom(this.http.post<BrandResponse>(`${this.url}/brands`, request));
+  async registerBrand(request: BrandRequest): Promise<BrandResponse> {
+    try {
+      return await firstValueFrom(this.http.post<BrandResponse>(`${this.url}/brands`, request));
+    } catch (error) {
+      if (error instanceof HttpErrorResponse) {
+        throw new Error(error.error.message);
+      }
+
+      throw new Error('O correu um erro na requisição.');
+    }
   }
 }

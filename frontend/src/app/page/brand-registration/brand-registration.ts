@@ -23,19 +23,19 @@ export class BrandRegistration {
     });
   }
 
-  registerBrand() {
-    const request: BrandRequest = {
-      name: this.brandForm.value.name,
-    };
+  async registerBrand() {
+    try {
+      const request: BrandRequest = {
+        name: this.brandForm.value.name,
+      };
 
-    this.brandService
-      .registerBrand(request)
-      .then(() => {
-        this.toastService.success('Marca registrada.');
-      })
-      .catch((error) => {
-        let message = error.error.message;
-        this.toastService.error(message);
-      });
+      await this.brandService.registerBrand(request);
+
+      this.toastService.success('Marca registrada.');
+    } catch (error) {
+      if (error instanceof Error) {
+        this.toastService.error(error.message);
+      }
+    }
   }
 }
