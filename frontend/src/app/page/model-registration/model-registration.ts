@@ -1,9 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Navbar } from '../../components/navbar/navbar';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Model } from '../../model/model';
-import { Brand } from '../../model/brand';
-import { ModelService } from '../../service/model-service';
+import { ModelRequest, ModelService } from '../../service/model-service';
 import { ToastService } from '../../service/toast-service';
 
 @Component({
@@ -27,24 +25,19 @@ export class ModelRegistration {
   }
 
   registerModel() {
-    const brand: Brand = { 
-      id: null, 
-      name: this.modelForm.value.brandName, 
-      models: null
-    }
-
-    const model: Model = { 
-      id: null, 
-      name: this.modelForm.value.name, 
-      brand: brand, 
-      vehicles: null 
+    const request: ModelRequest = {
+      name: this.modelForm.value.name,
+      brandName: this.modelForm.value.brandName,
     };
 
-    this.modelService.registerModel(model).then(() => {
-      this.toastService.success('Model registrado.');
-    }).catch((error) => {
-      let message = error.error.message;
-      this.toastService.error(message);
-    });
+    this.modelService
+      .registerModel(request)
+      .then(() => {
+        this.toastService.success('Model registrado.');
+      })
+      .catch((error) => {
+        let message = error.error.message;
+        this.toastService.error(message);
+      });
   }
 }

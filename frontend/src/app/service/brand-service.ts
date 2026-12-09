@@ -1,9 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { firstValueFrom, Observable } from 'rxjs';
-import { Brand } from '../model/brand';
+import { firstValueFrom } from 'rxjs';
 
-interface BrandRequest {
+export interface BrandRequest {
+  name: string | null;
+}
+
+export interface BrandResponse {
+  id: string | null;
   name: string | null;
 }
 
@@ -15,11 +19,7 @@ export class BrandService {
 
   constructor(private http: HttpClient) {}
 
-  registerBrand(brand: Brand): Promise<Brand> {
-    const request: BrandRequest = {
-      name: brand.name,
-    };
-
-    return firstValueFrom(this.http.post<Brand>(`${this.url}/brands`, request));
+  registerBrand(request: BrandRequest): Promise<BrandResponse> {
+    return firstValueFrom(this.http.post<BrandResponse>(`${this.url}/brands`, request));
   }
 }

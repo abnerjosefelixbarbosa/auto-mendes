@@ -7,10 +7,10 @@
         <input type="text" class="form-control" formControlName="name" />
         @if (modelForm.get('name')?.invalid && modelForm.get('name')?.touched) {
           @if (modelForm.get('name')?.errors?.['required']) {
-            <div class="text-danger">Nome é obrigatório.</div>
+            <div class="text-danger">O nome é obrigatório.</div>
           }
           @if (modelForm.get('name')?.errors?.['maxlength']) {
-            <div class="text-danger">Nome não pode ter mais de 30 caracteres.</div>
+            <div class="text-danger">O nome não pode ter mais de 30 caracteres.</div>
           }
         }
       </div>
@@ -19,10 +19,10 @@
         <input type="text" class="form-control" formControlName="brandName" />
         @if (modelForm.get('brandName')?.invalid && modelForm.get('brandName')?.touched) {
           @if (modelForm.get('brandName')?.errors?.['required']) {
-            <div class="text-danger">Nome da marca é obrigatório.</div>
+            <div class="text-danger">O nome da marca é obrigatório.</div>
           }
           @if (modelForm.get('brandName')?.errors?.['maxlength']) {
-            <div class="text-danger">Nome da marca não pode ter mais de 30 caracteres.</div>
+            <div class="text-danger">O nome da marca não pode ter mais de 30 caracteres.</div>
           }
         }
       </div>

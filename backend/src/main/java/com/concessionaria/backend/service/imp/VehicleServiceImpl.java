@@ -101,7 +101,7 @@ public class VehicleServiceImpl implements VehicleService {
 		}
 
 		if (vehicle.getPrice().scale() != 2) {
-			throw new ApplicationException("Preço não deve ter dois dígitos.");
+			throw new ApplicationException("Preço deve ter dois dígitos.");
 		}
 
 		if (vehicle.getPrice().toString().equals("0.00")) {

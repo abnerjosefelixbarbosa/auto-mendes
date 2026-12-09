@@ -7,10 +7,10 @@
         <input type="text" class="form-control" formControlName="name" />
         @if (brandForm.get('name')?.invalid && brandForm.get('name')?.touched) {
           @if (brandForm.get('name')?.errors?.['required']) {
-            <div class="text-danger">Nome é obrigatório.</div>
+            <div class="text-danger">O Nome é obrigatório.</div>
           }
           @if (brandForm.get('name')?.errors?.['maxlength']) {
-            <div class="text-danger">Nome não pode ter mais de 100 caracteres.</div>
+            <div class="text-danger">O Nome não pode ter mais de 30 caracteres.</div>
           }
         }
       </div>

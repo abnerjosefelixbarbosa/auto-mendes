@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Brand } from '../../model/brand';
-import { BrandService } from '../../service/brand-service';
+import { BrandRequest, BrandService } from '../../service/brand-service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ToastService } from '../../service/toast-service';
 import { Navbar } from '../../components/navbar/navbar';
@@ -25,14 +24,12 @@ export class BrandRegistration {
   }
 
   registerBrand() {
-    const brand: Brand = { 
-      id: null, 
-      name: this.brandForm.value.name, 
-      models: null 
+    const request: BrandRequest = {
+      name: this.brandForm.value.name,
     };
 
     this.brandService
-      .registerBrand(brand)
+      .registerBrand(request)
       .then(() => {
         this.toastService.success('Marca registrada.');
       })
