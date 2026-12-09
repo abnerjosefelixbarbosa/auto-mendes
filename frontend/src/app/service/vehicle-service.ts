@@ -1,17 +1,25 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { firstValueFrom } from "rxjs";
-import { TransmissionType } from "../model/transmission-type";
-import { VehicleStatus } from "../model/vehicle-status";
-import { Vehicle } from "../model/vehicle";
+import { ModelResponse } from "./model-service";
 
-interface VehicleRequest {
+export interface VehicleRequest {
   plate: string | null,
-  transmissionType: TransmissionType | null,
-  vehicleStatus: VehicleStatus | null,
+  transmissionType: string | null,
+  vehicleStatus: string | null,
   color: string | null,
-  price: number | string | undefined | null,
-  modelName: string | null | undefined
+  price: number | string | null,
+  modelName: string | null
+}
+
+export interface VehicleResponse {
+  id: string | null,
+  plate: string | null,
+  transmissionType: string | null,
+  vehicleStatus: string | null,
+  color: string | null,
+  price: number | null,
+  model: ModelResponse | null
 }
 
 @Injectable({
@@ -22,16 +30,7 @@ export class VehicleService {
 
   constructor(private http: HttpClient) {}
 
-  registerVehicle(vehicle: Vehicle): Promise<Vehicle> {
-    const request: VehicleRequest = {
-      color: vehicle.color,
-      modelName: vehicle.model?.name,
-      plate: vehicle.plate,
-      price: vehicle.price?.toFixed(2),
-      transmissionType: vehicle.transmissionType,
-      vehicleStatus: vehicle.vehicleStatus
-    };
-
-    return firstValueFrom(this.http.post<Vehicle>(`${this.url}/vehicles`, request));
+  registerVehicle(request: VehicleRequest): Promise<VehicleResponse> {
+    return firstValueFrom(this.http.post<VehicleResponse>(`${this.url}/vehicles`, request));
   }
 }

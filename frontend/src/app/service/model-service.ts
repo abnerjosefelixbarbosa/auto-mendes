@@ -1,11 +1,17 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { firstValueFrom } from "rxjs";
-import { Model } from "../model/model";
+import { BrandResponse } from "./brand-service";
 
-interface ModelRequest {
+export interface ModelRequest {
   name: string | null;
-  brandName: string | null | undefined;
+  brandName: string | null;
+}
+
+export interface ModelResponse {
+  id: string | null;
+  name: string | null;
+  brand: BrandResponse | null;
 }
 
 @Injectable({
@@ -16,12 +22,7 @@ export class ModelService {
 
   constructor(private http: HttpClient) {}
 
-  registerModel(model: Model): Promise<Model> {
-    const request: ModelRequest = {
-      name: model.name,
-      brandName: model.brand?.name 
-    };
-
-    return firstValueFrom(this.http.post<Model>(`${this.url}/models`, request));
+  registerModel(request: ModelRequest): Promise<ModelResponse> {
+    return firstValueFrom(this.http.post<ModelResponse>(`${this.url}/models`, request));
   }
 }

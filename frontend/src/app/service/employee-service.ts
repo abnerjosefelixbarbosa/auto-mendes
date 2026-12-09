@@ -1,21 +1,32 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Employee } from '../model/employee';
 import { firstValueFrom } from 'rxjs';
-import { EmployeeStatus } from '../model/employee-status';
-import { EmployeeType } from '../model/employee-type';
 
-interface EmployeeRequest {
+export interface EmployeeRequest {
   name: string | null;
   matriculation: string | null;
   email: string | null;
   phone: string | null;
   birthDate: Date | null;
   cpf: string | null;
-  salary: number | string | null | undefined;
+  salary: number | null;
   commission: number | null;
-  employeeStatus: EmployeeStatus | null;
-  employeeType: EmployeeType | null;
+  employeeStatus: string | null;
+  employeeType: string | null;
+}
+
+export interface EmployeeResponse {
+  id: string | null;
+  name: string | null;
+  matriculation: string | null;
+  email: string | null;
+  phone: string | null;
+  birthDate: Date | null;
+  cpf: string | null;
+  salary: number | null;
+  commission: number | null;
+  employeeStatus: string | null;
+  employeeType: string | null;
 }
 
 @Injectable({
@@ -26,20 +37,7 @@ export class EmployeeService {
 
   constructor(private http: HttpClient) {}
 
-  registerEmployee(employee: Employee): Promise<Employee> {
-    let employeeRequest: EmployeeRequest = {
-      name: employee.name,
-      matriculation: employee.matriculation,
-      email: employee.email,
-      phone: employee.phone,
-      birthDate: employee.birthDate,
-      cpf: employee.cpf,
-      salary: employee.salary?.toFixed(2),
-      commission: employee.commission,
-      employeeStatus: employee.employeeStatus,
-      employeeType: employee.employeeType,
-    };
-
-    return firstValueFrom(this.http.post<Employee>(this.apiUrl, employeeRequest));
+  registerEmployee(request: EmployeeRequest): Promise<EmployeeResponse> {
+    return firstValueFrom(this.http.post<EmployeeResponse>(this.apiUrl, request));
   }
 }
