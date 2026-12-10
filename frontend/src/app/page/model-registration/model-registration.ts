@@ -24,20 +24,20 @@ export class ModelRegistration {
     });
   }
 
-  registerModel() {
-    const request: ModelRequest = {
-      name: this.modelForm.value.name,
-      brandName: this.modelForm.value.brandName,
-    };
+  async registerModel() {
+    try {
+      const request: ModelRequest = {
+        name: this.modelForm.value.name,
+        brandName: this.modelForm.value.brandName,
+      };
 
-    this.modelService
-      .registerModel(request)
-      .then(() => {
-        this.toastService.success('Model registrado.');
-      })
-      .catch((error) => {
-        let message = error.error.message;
-        this.toastService.error(message);
-      });
+      await this.modelService.registerModel(request);
+
+      this.toastService.success('Modelo registrado.');
+    } catch (error) {
+      if (error instanceof Error) {
+        this.toastService.error(error.message);
+      }
+    }
   }
 }

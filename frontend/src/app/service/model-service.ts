@@ -1,4 +1,4 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpErrorResponse } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { firstValueFrom } from "rxjs";
 import { BrandResponse } from "./brand-service";
@@ -22,7 +22,15 @@ export class ModelService {
 
   constructor(private http: HttpClient) {}
 
-  registerModel(request: ModelRequest): Promise<ModelResponse> {
-    return firstValueFrom(this.http.post<ModelResponse>(`${this.url}/models`, request));
+  async registerModel(request: ModelRequest): Promise<ModelResponse> {
+    try {
+      return await firstValueFrom(this.http.post<ModelResponse>(`${this.url}/models`, request));
+    } catch (error) {
+      if (error instanceof HttpErrorResponse) {
+        throw new Error(error.error.message);
+      }
+      
+      throw new Error('O correu um erro na requisição.');
+    }
   }
 }
