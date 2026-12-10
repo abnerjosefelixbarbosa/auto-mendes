@@ -40,54 +40,26 @@ export class EmployeeRegistration {
     });
   }
 
-  registerEmployee() {
-    const request: EmployeeRequest = {
-      name: this.employeeForm.value.name,
-      matriculation: this.employeeForm.value.matriculation,
-      email: this.employeeForm.value.email,
-      phone: this.employeeForm.value.phone,
-      birthDate: this.employeeForm.value.birthDate,
-      cpf: this.employeeForm.value.cpf,
-      salary: Number(this.employeeForm.value.salary).toFixed(2) as unknown as number,
-      commission: this.employeeForm.value.commission,
-      employeeStatus: this.employeeForm.value.employeeStatus,
-      employeeType: this.employeeForm.value.employeeType,
-    };
+  async registerEmployee() {
+    try {
+      const request: EmployeeRequest = {
+        name: this.employeeForm.value.name,
+        matriculation: this.employeeForm.value.matriculation,
+        email: this.employeeForm.value.email,
+        phone: this.employeeForm.value.phone,
+        birthDate: this.employeeForm.value.birthDate,
+        cpf: this.employeeForm.value.cpf,
+        salary: Number(this.employeeForm.value.salary).toFixed(2) as unknown as number,
+        commission: this.employeeForm.value.commission,
+        employeeStatus: this.employeeForm.value.employeeStatus,
+        employeeType: this.employeeForm.value.employeeType,
+      };
 
-    this.employeeService
-      .registerEmployee(request)
-      .then(() => {
-        this.toastService.success('Funcionário registrado.');
-      })
-      .catch((error) => {
-        const message: string = error.error.message;
-        this.toastService.error(message);
-      });
-  }
-
-  validateEmployeeForm(request: EmployeeRequest): boolean {
-    if (request.employeeType === 'SELLER') {
-      if (request.commission === null || request.commission === 0) {
-        this.toastService.error('A comissão é obrigatória.');
-        return false;
-      }
-
-      if (request.commission <= 0) {
-        this.toastService.error('A comissão não pode ser menor ou igual a 0.');
-        return false;
-      }
-    } else {
-      if (request.commission !== 0) {
-        this.toastService.error('A comissão não é obrigatória.');
-        return false;
+      await this.employeeService.registerEmployee(request);
+    } catch (error) {
+      if (error instanceof Error) {
+        this.toastService.error(error.message);
       }
     }
-
-    if (Number(request.salary) < 0) {
-      this.toastService.error('O salário não pode ser menor que 0.');
-      return false;
-    }
-
-    return true;
   }
 }
