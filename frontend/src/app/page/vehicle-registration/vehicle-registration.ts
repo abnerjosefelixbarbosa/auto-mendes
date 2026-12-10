@@ -28,24 +28,24 @@ export class VehicleRegistration {
     });
   }
 
-  registerVehicle() {
-    const request: VehicleRequest = {
-      plate: this.vehicleForm.value.plate,
-      color: this.vehicleForm.value.color,
-      price: Number(this.vehicleForm.value.price).toFixed(2),
-      modelName: this.vehicleForm.value.modelName,
-      transmissionType: this.vehicleForm.value.transmissionType,
-      vehicleStatus: this.vehicleForm.value.vehicleStatus,
-    };
+  async registerVehicle() {
+    try {
+      const request: VehicleRequest = {
+        plate: this.vehicleForm.value.plate,
+        color: this.vehicleForm.value.color,
+        price: Number(this.vehicleForm.value.price).toFixed(2),
+        modelName: this.vehicleForm.value.modelName,
+        transmissionType: this.vehicleForm.value.transmissionType,
+        vehicleStatus: this.vehicleForm.value.vehicleStatus,
+      };
 
-    this.vehicleService
-      .registerVehicle(request)
-      .then(() => {
-        this.toastService.success('Veículo registrado.');
-      })
-      .catch((error) => {
-        let message = error.error.message;
-        this.toastService.error(message);
-      });
+      await this.vehicleService.registerVehicle(request);
+
+      this.toastService.success('Veículo registrado.');
+    } catch (error) {
+      if (error instanceof Error) {
+        this.toastService.error(error.message);
+      }
+    }
   }
 }
