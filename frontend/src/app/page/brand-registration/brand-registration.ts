@@ -19,7 +19,10 @@ export class BrandRegistration {
 
   constructor() {
     this.brandForm = new FormGroup({
-      name: new FormControl<string>('', [Validators.required, Validators.maxLength(30)]),
+      name: new FormControl<string>('', [
+        Validators.required, 
+        Validators.maxLength(30)
+      ]),
     });
   }
 

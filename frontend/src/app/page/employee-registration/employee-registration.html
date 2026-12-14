@@ -77,6 +77,9 @@
           @if (employeeForm.get('cpf')?.errors?.['maxlength']) {
             <div class="text-danger">O CPF deve ter até 11 caracteres.</div>
           }
+          @if (employeeForm.get('cpf')?.errors?.['invalidCPF']) {
+            <div class="text-danger">O CPF informado é inválido.</div>
+          }
         }
       </div>
       <div class="mb-3">

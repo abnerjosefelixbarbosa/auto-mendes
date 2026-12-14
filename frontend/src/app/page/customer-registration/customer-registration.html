@@ -1,3 +1,77 @@
 <main>
     <app-navbar></app-navbar>
+    <div class="container">
+    <form [formGroup]="customerForm" (submit)="registerCustomer()">
+      <div class="mb-3">
+        <label for="name" class="form-label">Nome:</label>
+        <input type="text" class="form-control" formControlName="name" />
+        @if (customerForm.get('name')?.invalid && customerForm.get('name')?.touched) {
+          @if (customerForm.get('name')?.errors?.['required']) {
+            <div class="text-danger">O nome deve ser obrigatório.</div>
+          }
+          @if (customerForm.get('name')?.errors?.['maxlength']) {
+            <div class="text-danger">O nome deve ter até 100 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="document" class="form-label">Documento:</label>
+        <input type="text" class="form-control" formControlName="document" />
+        @if (customerForm.get('document')?.invalid && customerForm.get('document')?.touched) {
+          @if (customerForm.get('document')?.errors?.['required']) {
+            <div class="text-danger">O documento deve ser obrigatório.</div>
+          }
+          @if (customerForm.get('document')?.errors?.['maxlength']) {
+            <div class="text-danger">O documento deve ter até 14 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email:</label>
+        <input type="email" class="form-control" formControlName="email" />
+        @if (customerForm.get('email')?.invalid && customerForm.get('email')?.touched) {
+          @if (customerForm.get('email')?.errors?.['required']) {
+            <div class="text-danger">O email deve ser obrigatório.</div>
+          }
+          @if (customerForm.get('email')?.errors?.['maxlength']) {
+            <div class="text-danger">O email deve ter até 30 caracteres.</div>
+          }
+          @if (customerForm.get('email')?.errors?.['email']) {
+            <div class="text-danger">O email deve ser válido.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="phone" class="form-label">Telefone:</label>
+        <input type="phone" class="form-control" formControlName="phone" />
+        @if (customerForm.get('phone')?.invalid && customerForm.get('phone')?.touched) {
+          @if (customerForm.get('phone')?.errors?.['required']) {
+            <div class="text-danger">O telefone deve ser obrigatório.</div>
+          }
+          @if (customerForm.get('phone')?.errors?.['maxlength']) {
+            <div class="text-danger">O telefone deve ter até 30 caracteres.</div>
+          }
+        }
+      </div>
+      <div class="mb-3">
+        <label for="disabledSelect" class="form-label">Tipo do cliente</label>
+        <select id="disabledSelect" class="form-select" formControlName="customerType">
+          <option value="PF">PF</option>
+          <option value="PJ">PJ</option>
+        </select>
+        @if (
+          customerForm.get('customerType')?.invalid && customerForm.get('customerType')?.touched
+        ) {
+          @if (customerForm.get('customerType')?.errors?.['required']) {
+            <div class="text-danger">O tipo do cliente deve ser obrigatório.</div>
+          }
+        }
+      </div>
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" type="submit" [disabled]="customerForm.invalid">
+          Registrar Cliente
+        </button>
+      </div>
+    </form>
+  </div>
 </main>

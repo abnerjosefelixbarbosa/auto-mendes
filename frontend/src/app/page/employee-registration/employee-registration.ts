@@ -3,6 +3,7 @@ import { EmployeeRequest, EmployeeService } from '../../service/employee-service
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { Navbar } from '../../components/navbar/navbar';
 import { ToastService } from '../../service/toast-service';
+import { cpfValidator } from '../../utils/cpfValidator';
 
 @Component({
   selector: 'app-employee-registration',
@@ -19,7 +20,10 @@ export class EmployeeRegistration {
 
   constructor() {
     this.employeeForm = new FormGroup({
-      name: new FormControl<string>('', [Validators.required, Validators.maxLength(100)]),
+      name: new FormControl<string>('', [
+        Validators.required, 
+        Validators.maxLength(100)
+      ]),
       matriculation: new FormControl<string>('', [
         Validators.required,
         Validators.minLength(10),
@@ -30,13 +34,28 @@ export class EmployeeRegistration {
         Validators.maxLength(30),
         Validators.email,
       ]),
-      phone: new FormControl<string>('', [Validators.required, Validators.maxLength(30)]),
-      birthDate: new FormControl<string>('', [Validators.required]),
-      cpf: new FormControl<string>('', [Validators.required, Validators.maxLength(11)]),
-      salary: new FormControl<string>('', [Validators.required]),
+      phone: new FormControl<string>('', [
+        Validators.required, 
+        Validators.maxLength(30)
+      ]),
+      birthDate: new FormControl<string>('', [
+        Validators.required
+      ]),
+      cpf: new FormControl<string>('', [
+        cpfValidator(),
+        Validators.required, 
+        Validators.maxLength(11)
+      ]),
+      salary: new FormControl<string>('', [
+        Validators.required
+      ]),
       commission: new FormControl<string | null>(null),
-      employeeStatus: new FormControl<string>('', [Validators.required]),
-      employeeType: new FormControl<string>('', [Validators.required]),
+      employeeStatus: new FormControl<string>('', [
+        Validators.required
+      ]),
+      employeeType: new FormControl<string>('', [
+        Validators.required
+      ]),
     });
   }
 
@@ -56,6 +75,8 @@ export class EmployeeRegistration {
       };
 
       await this.employeeService.registerEmployee(request);
+
+      this.toastService.success('Funcionário registrado.');
     } catch (error) {
       if (error instanceof Error) {
         this.toastService.error(error.message);

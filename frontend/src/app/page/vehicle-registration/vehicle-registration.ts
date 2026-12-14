@@ -19,12 +19,27 @@ export class VehicleRegistration {
 
   constructor() {
     this.vehicleForm = new FormGroup({
-      plate: new FormControl<string>('', [Validators.required, Validators.maxLength(10)]),
-      color: new FormControl<string>('', [Validators.required, Validators.maxLength(30)]),
-      price: new FormControl<string | null>(null, [Validators.required]),
-      modelName: new FormControl<string>('', [Validators.required, Validators.maxLength(30)]),
-      transmissionType: new FormControl<string>('', [Validators.required]),
-      vehicleStatus: new FormControl<string>('', [Validators.required]),
+      plate: new FormControl<string>('', [
+        Validators.required, 
+        Validators.maxLength(10)
+      ]),
+      color: new FormControl<string>('', [
+        Validators.required, 
+        Validators.maxLength(30)
+      ]),
+      price: new FormControl<string | null>(null, [
+        Validators.required
+      ]),
+      modelName: new FormControl<string>('', [
+        Validators.required, 
+        Validators.maxLength(30)
+      ]),
+      transmissionType: new FormControl<string>('', [
+        Validators.required
+      ]),
+      vehicleStatus: new FormControl<string>('', [
+        Validators.required
+      ]),
     });
   }
 

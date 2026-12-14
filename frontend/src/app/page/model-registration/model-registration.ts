@@ -19,8 +19,14 @@ export class ModelRegistration {
 
   constructor() {
     this.modelForm = new FormGroup({
-      name: new FormControl<string>('', [Validators.required, Validators.maxLength(30)]),
-      brandName: new FormControl<string>('', [Validators.required, Validators.maxLength(30)]),
+      name: new FormControl<string>('', [
+        Validators.required, 
+        Validators.maxLength(30)
+      ]),
+      brandName: new FormControl<string>('', [
+        Validators.required, 
+        Validators.maxLength(30)
+      ]),
     });
   }
 
