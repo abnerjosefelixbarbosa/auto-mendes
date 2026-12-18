@@ -30,4 +30,16 @@ export class BrandService {
       throw new Error('O correu um erro na requisição.');
     }
   }
+
+  async listBrands(): Promise<BrandResponse[]> {
+    try {
+      return await firstValueFrom(this.http.get<BrandResponse[]>(`${this.url}/brands`)).then((value: any) => value.content);
+    } catch (error) {
+      if (error instanceof HttpErrorResponse) {
+        throw new Error(error.error.message);
+      }
+
+      throw new Error('O correu um erro na requisição.');
+    }
+  }
 }

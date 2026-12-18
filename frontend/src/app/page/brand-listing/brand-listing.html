@@ -1,0 +1,26 @@
+<header>
+  <app-navbar></app-navbar>
+</header>
+<main>
+  <div class="container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Nome</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (brand of brands; track brand.id) {
+          <tr>
+            <td>{{ brand.name }}</td>
+            <td>
+                <button type="button" class="btn btn-primary">
+                    Atualizar
+                </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</main>
